@@ -1,0 +1,23 @@
+Name: user.rpc
+ListenOn: 0.0.0.0:2004
+Mode: dev
+
+Log:
+  ServiceName: user-rpc
+  Level: error
+
+JwtAuth:
+  AccessSecret: 24da8e96-638e-48e0-bd67-a4cfeef25238
+  AccessExpire: 31536000
+
+Etcd:
+  Hosts:
+  - 127.0.0.1:2379
+  Key: user.rpc
+
+DB:
+  DataSource: postgres://go-zero:mjXD5K5ckxBrsmjp@127.0.0.1:5432/go-zero
+  DriverName: postgres
+
+Cache:
+  - Host: 127.0.0.1:6379

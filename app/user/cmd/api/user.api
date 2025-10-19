@@ -1,0 +1,71 @@
+syntax = "v1"
+
+info (
+	title:   "User API"
+	desc:    "用户服务 API，提供注册、登录、资料、会话相关功能"
+	author:  "igwen6w@gmail.com"
+	version: "1.0"
+)
+
+type (
+	// 通用响应
+	BaseResp {
+		code int
+		msg  string
+	}
+	// 登录请求（手机号 + 验证码）
+	LoginReq {
+		phone string `json:"phone"`
+		code  string `json:"code"`
+	}
+	LoginResp {
+		token string   `json:"token"`
+		user  UserInfo `json:"user"`
+	}
+	// 用户信息
+	UserInfo {
+		id        int64  `json:"id"`
+		nickname  string `json:"nickname"`
+		avatar    string `json:"avatar"`
+		phone     string `json:"phone"`
+		createdAt string `json:"created_at"`
+	}
+	// 编辑资料请求
+	UpdateProfileReq {
+		nickname string `json:"nickname,optional"`
+		avatar   string `json:"avatar,optional"`
+	}
+	// 发送验证码请求
+	SendCodeReq {
+		phone string `json:"phone"`
+	}
+)
+
+@server (
+	prefix: user/v1
+	group:  user
+)
+service user-api {
+	@handler SendCode
+	post /send_code (SendCodeReq) returns (BaseResp)
+
+	@handler Login
+	post /login (LoginReq) returns (LoginResp)
+}
+
+@server (
+	prefix: user/v1
+	group:  user
+	jwt:    JwtAuth
+)
+service user-api {
+	@handler GetProfile
+	get /profile returns (UserInfo)
+
+	@handler UpdateProfile
+	put /profile (UpdateProfileReq) returns (BaseResp)
+
+	@handler Logout
+	post /logout returns (BaseResp)
+}
+

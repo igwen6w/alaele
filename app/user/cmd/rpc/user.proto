@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package user;
+option go_package="./user";
+
+service User {
+    // 登录或注册用户
+    rpc Login(LoginReq) returns (LoginResp);
+
+    // 获取用户信息
+    rpc GetProfile(GetProfileReq) returns (UserInfo);
+
+    // 更新用户资料
+    rpc UpdateProfile(UpdateProfileReq) returns (BaseResp);
+
+    // 注销/退出
+    rpc Logout(LogoutReq) returns (BaseResp);
+}
+
+message LoginReq {
+    string phone = 1;
+    string code  = 2;
+}
+
+message LoginResp {
+    string token = 1;
+    UserInfo user = 2;
+}
+
+message GetProfileReq {
+    int64 user_id = 1;
+}
+
+message UpdateProfileReq {
+    int64 user_id  = 1;
+    string nickname = 2;
+    string avatar   = 3;
+}
+
+message LogoutReq {
+    int64 user_id = 1;
+}
+
+message BaseResp {
+    int32 code = 1;
+    string msg = 2;
+}
+
+message UserInfo {
+    int64 id       = 1;
+    string phone   = 2;
+    string nickname = 3;
+    string avatar  = 4;
+    string created_at = 5;
+}

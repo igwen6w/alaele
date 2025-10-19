@@ -1,0 +1,17 @@
+Name: user-api
+Host: 0.0.0.0
+Port: 1004
+Mode: dev
+
+JwtAuth:
+  AccessSecret: 24da8e96-638e-48e0-bd67-a4cfeef25238
+
+Log:
+  ServiceName: user-api
+  Level: error
+
+UserRpc:
+  Etcd:
+    Hosts:
+      - 127.0.0.1:2379
+    Key: user.rpc
